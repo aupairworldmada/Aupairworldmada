@@ -156,58 +156,53 @@ function App() {
   }
 
   return <main className="page-shell">
-    <div className="backdrop" aria-hidden="true" />
-    <div className="shade" aria-hidden="true" />
-    <div className="ambient ambient-one" aria-hidden="true" /><div className="ambient ambient-two" aria-hidden="true" />
-    <div className="content-wrap">
-      <header className="brand" aria-label="AuPairworld-Mada">
-        <div className="brand-mark"><Icon name="spark" size={23} /></div>
-        <div><div className="brand-name">AuPairworld<span>-Mada</span></div><div className="brand-tagline">EXPLORE <i>•</i> PARTAGE <i>•</i> GRANDIS</div></div>
-      </header>
-
-      <section className="login-card" aria-labelledby="form-title">
-        <div className="card-topline"><span className="eyebrow"><Icon name="shield" size={13}/> ESPACE SÉCURISÉ</span><span className="live-dot" aria-label="Connexion sécurisée" /></div>
-        <div className="intro"><div className="intro-spark"><Icon name="spark" size={20}/></div><h1 id="form-title">{title}</h1><p>{mode === 'reset' ? 'Nous vous aiderons à retrouver l’accès à votre espace.' : mode === 'signup' ? 'Rejoignez une communauté qui grandit ensemble.' : mode === 'newPassword' ? 'Choisissez un nouveau mot de passe sécurisé.' : 'Ravi de vous retrouver parmi nous.'}</p></div>
-
-        <form onSubmit={submit} noValidate>
-          {mode !== 'newPassword' && <>
-            <label className="field-label" htmlFor="email">Adresse e-mail</label>
-            <div className={`input-wrap ${emailIssue ? 'invalid' : ''}`}>
-              <Icon name="mail" size={20}/><input id="email" name="email" type="email" inputMode="email" autoComplete="email" placeholder="nom@exemple.com" value={email} onChange={e => setEmail(e.target.value)} maxLength={254} required aria-invalid={Boolean(emailIssue)} aria-describedby={emailIssue ? 'email-error' : undefined}/>
-            </div>
-            {emailIssue && <div className="field-error" id="email-error">{emailIssue}</div>}
-          </>}
-
-          {mode !== 'reset' && <>
-            <div className="password-label"><label className="field-label" htmlFor="password">{mode === 'newPassword' ? 'Nouveau mot de passe' : 'Mot de passe'}</label>{mode === 'login' && <button className="text-link tiny-link" type="button" onClick={() => changeMode('reset')}>Oublié ?</button>}</div>
-            <div className="input-wrap"><Icon name="lock" size={20}/><input id="password" name="password" type={showPassword ? 'text' : 'password'} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} placeholder="••••••••••••" value={password} onChange={e => setPassword(e.target.value)} minLength={mode === 'login' ? 1 : 8} maxLength={128} required aria-label="Mot de passe"/><button className="visibility-toggle" type="button" onClick={() => setShowPassword(v => !v)} aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}><Icon name={showPassword ? 'eyeOff' : 'eye'} size={19}/></button></div>
-            {(mode === 'signup' || mode === 'newPassword') && <p className="helper">8 caractères minimum. Choisissez un mot de passe unique.</p>}
-            {mode === 'newPassword' && <><div className="password-label"><label className="field-label" htmlFor="confirm-password">Confirmer le mot de passe</label></div><div className="input-wrap"><Icon name="lock" size={20}/><input id="confirm-password" name="confirm-password" type={showPassword ? 'text' : 'password'} autoComplete="new-password" placeholder="Répétez votre mot de passe" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} maxLength={128} required/></div></>}
-          </>}
-
-          {notice && <div className={`notice ${notice.type}`} role={notice.type === 'error' ? 'alert' : 'status'}><span className="notice-icon"><Icon name={notice.type === 'success' ? 'check' : 'shield'} size={16}/></span>{notice.text}</div>}
-          <button className="submit-button" type="submit" disabled={busy || (mode === 'signup' && !canSignUp)}>
-            {busy ? <><span className="spinner"/> Traitement…</> : <>{mode === 'reset' ? 'Envoyer le lien' : mode === 'signup' ? 'Créer mon compte' : mode === 'newPassword' ? 'Enregistrer le mot de passe' : 'Se connecter'}<span className="button-arrow"><Icon name="arrow" size={20}/></span></>}
-          </button>
-        </form>
-
-        {mode === 'login' && providers.length > 0 && <>
-          <div className="separator"><span>ou continuer avec</span></div>
-          <div className="social-row">{providers.map(p => <button type="button" key={p} className="social-button" onClick={() => oauth(p)} disabled={busy} aria-label={`Continuer avec ${p === 'google' ? 'Google' : 'Facebook'}`}>
-            {p === 'google' ? <GoogleMark/> : <FacebookMark/>}<span>{p === 'google' ? 'Google' : 'Facebook'}</span>
-          </button>)}</div>
+    <img className="backdrop" src="/images/aupairworld-mada-login.webp" alt="" fetchPriority="high" />
+    <section className="image-frame" aria-label="Connexion AuPairworld-Mada">
+      <h1 className="sr-only">AuPairworld-Mada — {title}</h1>
+      <p className="sr-only">Explore • Partage • Grandis. Connectez-vous à votre espace sécurisé.</p>
+      {mode !== 'login' && <div className="mode-copy" aria-live="polite">
+        <h2>{mode === 'reset' ? 'Mot de passe oublié ?' : mode === 'newPassword' ? 'Nouveau mot de passe' : 'Créer un compte'}</h2>
+        <p>{mode === 'reset' ? 'Nous vous enverrons un lien de réinitialisation.' : mode === 'newPassword' ? 'Choisissez un mot de passe sécurisé.' : 'Rejoignez notre communauté.'}</p>
+      </div>}
+      <form className="photo-form" onSubmit={submit} noValidate>
+        {mode !== 'newPassword' ? <>
+          <label className="sr-only" htmlFor="email">Adresse e-mail</label>
+          <div className={`input-hitbox email-hitbox ${emailIssue ? 'invalid' : ''}`}>
+            <input id="email" name="email" type="email" inputMode="email" autoComplete="email" placeholder="Adresse e-mail" value={email} onChange={e => setEmail(e.target.value)} maxLength={254} required aria-invalid={Boolean(emailIssue)} aria-describedby={emailIssue ? 'email-error' : undefined}/>
+          </div>
+          {emailIssue && <div className="inline-validation" id="email-error">{emailIssue}</div>}
+        </> : <>
+          <label className="sr-only" htmlFor="password">Nouveau mot de passe</label>
+          <div className="input-hitbox email-hitbox new-password-hitbox"><input id="password" name="password" type={showPassword ? 'text' : 'password'} autoComplete="new-password" placeholder="Nouveau mot de passe" value={password} onChange={e => setPassword(e.target.value)} minLength={8} maxLength={128} required /></div>
         </>}
 
-        {mode === 'login' && canSignUp && <p className="signup-prompt">Pas encore de compte ? <button type="button" className="text-link" onClick={() => changeMode('signup')}>S’inscrire</button></p>}
-        {mode !== 'login' && <button className="back-link" type="button" onClick={() => changeMode('login')}><Icon name="back" size={16}/> Retour à la connexion</button>}
-        <div className="card-foot"><span className="foot-line"/><span>Vos données restent privées</span><span className="foot-line"/></div>
-      </section>
-      <footer className="page-footer"><span>© {new Date().getFullYear()} AuPairworld-Mada</span><span className="footer-sep">·</span><span>Explore <i>•</i> Partage <i>•</i> Grandis</span></footer>
-    </div>
+        {mode !== 'reset' && <>
+          {mode === 'newPassword' ? <>
+            <label className="sr-only" htmlFor="confirm-password">Confirmer le nouveau mot de passe</label>
+            <div className="input-hitbox password-hitbox confirm-hitbox"><input id="confirm-password" name="confirm-password" type={showPassword ? 'text' : 'password'} autoComplete="new-password" placeholder="Confirmer le mot de passe" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} maxLength={128} required/><button className="eye-hitbox" type="button" onClick={() => setShowPassword(v => !v)} aria-label={showPassword ? 'Masquer les mots de passe' : 'Afficher les mots de passe'}>{showPassword && <Icon name="eye" size={26}/>}</button></div>
+          </> : <>
+            <label className="sr-only" htmlFor="password">Mot de passe</label>
+            <div className="input-hitbox password-hitbox">
+              <input id="password" name="password" type={showPassword ? 'text' : 'password'} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} placeholder="Mot de passe" value={password} onChange={e => setPassword(e.target.value)} minLength={mode === 'signup' ? 8 : 1} maxLength={128} required />
+              <button className="eye-hitbox" type="button" onClick={() => setShowPassword(v => !v)} aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}>{showPassword && <Icon name="eye" size={26}/>}</button>
+            </div>
+          </>}
+        </>}
+        {mode === 'reset' && <div className="replacement-field" aria-hidden="true">Le lien sera envoyé par e-mail</div>}
+
+        {notice && <div className={`photo-notice ${notice.type}`} role={notice.type === 'error' ? 'alert' : 'status'}>{notice.text}</div>}
+        <button className={`image-submit ${mode !== 'login' || busy ? 'show-submit-label' : ''}`} type="submit" disabled={busy || (mode === 'signup' && !canSignUp)} aria-label={mode === 'reset' ? 'Envoyer le lien de réinitialisation' : mode === 'signup' ? 'Créer mon compte' : mode === 'newPassword' ? 'Enregistrer le nouveau mot de passe' : 'Se connecter'}>
+          {busy ? <><span className="spinner"/> Traitement…</> : mode === 'login' ? <span className="sr-only">Se connecter</span> : mode === 'reset' ? 'Envoyer le lien' : mode === 'signup' ? 'Créer mon compte' : 'Enregistrer le mot de passe'}
+        </button>
+      </form>
+
+      {mode === 'login' ? <button className="forgot-hitbox" type="button" onClick={() => changeMode('reset')} aria-label="Mot de passe oublié ?"><span className="sr-only">Mot de passe oublié ?</span></button> : <button className="forgot-hitbox visible-link" type="button" onClick={() => changeMode('login')}><Icon name="back" size={18}/> Retour à la connexion</button>}
+
+      {mode === 'login' && providers.map(provider => <button key={provider} className={`provider-hitbox ${provider}`} type="button" disabled={busy} onClick={() => oauth(provider)} aria-label={`Continuer avec ${provider === 'google' ? 'Google' : 'Facebook'}`} />)}
+      {mode === 'login' && canSignUp && <button className="signup-hitbox" type="button" onClick={() => changeMode('signup')} aria-label="S’inscrire"><span className="sr-only">S’inscrire</span></button>}
+    </section>
   </main>;
 }
 
-function GoogleMark() { return <svg viewBox="0 0 48 48" width="23" height="23" aria-hidden="true"><path fill="#FFC107" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5h6.6c3.9-3.6 6.1-8.8 6.1-14.9Z"/><path fill="#34A853" d="M24 44c5.6 0 10.3-1.8 13.7-4.8l-6.6-5c-1.8 1.2-4.1 2-7.1 2-5.4 0-10-3.7-11.6-8.6h-6.8v5.2A20.7 20.7 0 0 0 24 44Z"/><path fill="#EA4335" d="M12.4 27.6a12.4 12.4 0 0 1 0-7.2v-5.2H5.6a20 20 0 0 0 0 17.6l6.8-5.2Z"/><path fill="#4285F4" d="M24 12c3 0 5.7 1 7.8 3.1l5.9-5.9C34.2 5.9 29.6 4 24 4A20.7 20.7 0 0 0 5.6 15.2l6.8 5.2C14 15.7 18.6 12 24 12Z"/></svg> }
-function FacebookMark() { return <svg viewBox="0 0 32 32" width="23" height="23" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#1877F2"/><path fill="#fff" d="M18.2 27V17.3h3.3l.5-3.8h-3.8v-2.4c0-1.1.3-1.9 1.9-1.9h2V5.8c-.4-.1-1.6-.2-3-.2-3 0-5 1.8-5 5.2v2.8h-3.3v3.8H14V27h4.2Z"/></svg> }
 
 createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
