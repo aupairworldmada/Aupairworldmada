@@ -69,9 +69,10 @@ function App() {
     setMode(next);
     setNotice(null);
     setPassword('');
+    setConfirmPassword('');
   }
   function explainError() {
-    setNotice({ type: 'error', text: 'Connexion impossible. Vérifiez vos informations et réessayez.' });
+    setNotice({ type: 'error', text: mode === 'signup' ? 'Inscription impossible pour le moment. Vérifiez les informations et réessayez.' : 'Connexion impossible. Vérifiez vos informations et réessayez.' });
   }
   async function submit(event) {
     event.preventDefault();

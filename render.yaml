@@ -14,7 +14,7 @@ services:
       - key: VITE_SUPABASE_ANON_KEY
         sync: false
       - key: VITE_PUBLIC_SIGNUP
-        value: "false"
+        value: "true"
       - key: VITE_OAUTH_PROVIDERS
         value: ""
       - key: VITE_AUTHENTICATED_PATH
