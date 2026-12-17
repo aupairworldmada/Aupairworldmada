@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: aupairworld-mada-login
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+      - key: VITE_PUBLIC_SIGNUP
+        value: "false"
+      - key: VITE_OAUTH_PROVIDERS
+        value: ""
+      - key: VITE_AUTHENTICATED_PATH
+        value: /app
